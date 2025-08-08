@@ -1,0 +1,367 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Banking System</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Bootstrap Icons CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+</head>
+
+<body>
+
+
+
+   <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center" href="{% url 'home' %}">
+                <img src="{% static 'images/logo.png' %}" alt="Logo" width="40" class="me-2">
+                Online Banking System
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="{% url 'home' %}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'register' %}">Register / Sign Up</a></li>
+
+                    {% if user.is_authenticated %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'logout' %}">Logout</a></li>
+                    {% else %}
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="loginDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Login
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="loginDropdown">
+                                <li><a class="dropdown-item" href="{% url 'user_login' %}">Login as User</a></li>
+                                <li><a class="dropdown-item" href="{% url 'admin_login' %}">Login as Admin</a></li>
+                            </ul>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+    <!-- Home Section -->
+    <section id="home" class="position-relative text-white" style="height: 100vh; overflow: hidden;">
+        <!-- Background Image -->
+        <img src="{% static 'images/home_page_image.avif' %}" alt="Online Banking" class="position-absolute top-0 start-0 w-100 h-100" style="object-fit: cover; filter: brightness(50%); z-index: -1;">
+        <!-- Text Overlay -->
+        <div class="container h-100 d-flex align-items-center">
+            <div class="row w-100">
+                <div class="col-md-6 offset-md-6 text-end">
+                    <h1 class="display-4 fw-bold mb-4 text-info">
+                        <i class="bi bi-bank me-2"></i> Welcome to Online Banking System
+                    </h1>
+                    <p class="lead fw-semibold">
+                        <i class="bi bi-shield-lock me-2"></i>Secure  <i class="bi bi-lightning me-2"></i>Fast  <i class="bi bi-phone me-2"></i>Anywhere
+                    </p>
+                    <p class="mb-4">
+                    Bank smarter with ease and confidence.Our platform empowers you to manage your finances effortlessly check balances, transfer funds, and monitor your transactions in real-time. Whether you're at home or on the move, your bank is always just a click away.
+                    </p>
+                    <a href="{% url 'register' %}" class="btn btn-info btn-lg fw-bold">
+                        <i class="bi bi-arrow-right-circle me-2"></i> Get Started
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+     <!-- About Section -->
+    <section class="py-5" style="background: linear-gradient(to right, #e3f2fd, #bbdefb);">
+        <div class="container">
+            <h2 id="about" class="text-center text-primary fw-bold mb-5 display-5" style="scroll-margin-top: 80px;">
+                <i class="bi bi-info-circle-fill me-2 fs-2"></i>About Us
+            </h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <p class="lead text-center text-dark fs-5 mb-4">
+                        At <strong>Online Banking System</strong>, we redefine banking by combining security, simplicity, and speed giving you complete control of your finances from the comfort of your home.
+                    </p>
+                    <div class="row text-center g-4">
+                        <div class="col-md-6">
+                            <i class="bi bi-shield-lock-fill text-primary display-4 mb-3"></i>
+                            <h5 class="fw-bold">Advanced Security</h5>
+                            <p class="text-muted">
+                                Bank-level encryption, secure logins, and fraud alerts your privacy is protected 24/7.
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <i class="bi bi-lightning-charge-fill text-warning display-4 mb-3"></i>
+                            <h5 class="fw-bold">Instant Access</h5>
+                            <p class="text-muted">
+                                Lightning-fast performance to manage your accounts, payments, and transfers instantly.
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <i class="bi bi-people-fill text-success display-4 mb-3"></i>
+                            <h5 class="fw-bold">User-Centered Design</h5>
+                            <p class="text-muted">
+                                Built for all from tech-savvy users to first-time bankers, with a clean and friendly UI.
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <i class="bi bi-bar-chart-fill text-info display-4 mb-3"></i>
+                            <h5 class="fw-bold">Smart Insights</h5>
+                            <p class="text-muted">
+                                Visualize savings, track spending, and plan ahead with intelligent financial tools.
+                            </p>
+                        </div>
+                    </div>
+                    <p class="text-center text-dark fw-semibold mt-5 fs-5">
+                        Trusted by thousands, our platform empowers you to bank <strong>securely, efficiently, and confidently</strong>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <!-- Services Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 id="services"class="text-center text-primary mb-5 fw-bold" style="scroll-margin-top: 80px;">
+                <i class="bi bi-gear-wide-connected me-2"></i>Our Services
+            </h2>
+            <div id="servicesCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+
+                    <!-- Slide 1 -->
+                    <div class="carousel-item active">
+                        <div class="row justify-content-center text-center">
+                            <div class="col-md-6 col-lg-5 mb-4">
+                                <i class="bi bi-bank text-primary display-4 mb-3"></i>
+                                <h5 class="fw-bold">Account Management</h5>
+                                <p>Check balances, view history, and edit profile with ease.</p>
+                            </div>
+                            <div class="col-md-6 col-lg-5 mb-4">
+                                <i class="bi bi-currency-exchange text-success display-4 mb-3"></i>
+                                <h5 class="fw-bold">Funds Transfer</h5>
+                                <p>Transfer money instantly to any account, anytime.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="carousel-item">
+                        <div class="row justify-content-center text-center">
+                            <div class="col-md-6 col-lg-5 mb-4">
+                                <i class="bi bi-receipt text-warning display-4 mb-3"></i>
+                                <h5 class="fw-bold">Bill Payments</h5>
+                                <p>Pay utility bills, recharges, and subscriptions easily.</p>
+                            </div>
+                            <div class="col-md-6 col-lg-5 mb-4">
+                                <i class="bi bi-shield-lock-fill text-danger display-4 mb-3"></i>
+                                <h5 class="fw-bold">Secure Access</h5>
+                                <p>Two-factor authentication for safe transactions.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="carousel-item">
+                        <div class="row justify-content-center text-center">
+                            <div class="col-md-6 col-lg-5 mb-4">
+                                <i class="bi bi-headset text-info display-4 mb-3"></i>
+                                <h5 class="fw-bold">24/7 Support</h5>
+                                <p>Get instant support for your banking queries.</p>
+                            </div>
+                            <div class="col-md-6 col-lg-5 mb-4">
+                                <i class="bi bi-cash-coin text-success display-4 mb-3"></i>
+                                <h5 class="fw-bold">Loan Services</h5>
+                                <p>Apply and manage personal or home loans easily.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#servicesCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon bg-dark rounded-circle p-2" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#servicesCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon bg-dark rounded-circle p-2" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            
+            </div>
+        </div>
+    </section>
+
+   
+
+
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-5" style="background: linear-gradient(135deg, #f2f6fc, #e3edf7); scroll-margin-top: 80px;">
+        <div class="container">
+            <h2 class="text-center text-primary fw-bold mb-5">
+                <i class="bi bi-question-circle-fill me-2"></i>Frequently Asked Questions
+            </h2>
+
+            <div class="accordion mx-auto" id="faqAccordion" style="max-width: 900px;">
+                <div class="accordion-item mb-3 border-0 shadow-sm">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true">
+                            How secure is the Online Banking System?
+                        </button>
+                    </h2>
+                    <div id="faq1" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Your data is protected with advanced SSL encryption, firewalls, and multi-factor authentication to ensure the highest level of security.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item mb-3 border-0 shadow-sm">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false">
+                            Can I transfer money to accounts in other banks?
+                        </button>
+                    </h2>
+                    <div id="faq2" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Absolutely! Our platform supports interbank transfers both nationally and internationally, subject to standard processing timelines.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item mb-3 border-0 shadow-sm">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false">
+                            Are there any service charges for online banking?
+                        </button>
+                    </h2>
+                    <div id="faq3" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Most of our banking services are free. However, nominal charges may apply for premium or expedited transactions depending on your account type.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item mb-3 border-0 shadow-sm">
+                    <h2 class="accordion-header" id="headingFour">
+                        <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false">
+                            Can I access my account on mobile devices?
+                        </button>
+                    </h2>
+                    <div id="faq4" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes, our system is fully responsive and mobile-friendly. You can access your account from smartphones, tablets, or desktops anytime.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item mb-3 border-0 shadow-sm">
+                    <h2 class="accordion-header" id="headingFive">
+                        <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false">
+                            What should I do if I forget my password?
+                        </button>
+                    </h2>
+                    <div id="faq5" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Simply use the "Forgot Password" option on the login page to reset your credentials securely through your registered email or phone number.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    
+    <!-- Contact Section -->
+    <div class="container-fluid py-5" style="background: linear-gradient(to right, #e0eafc, #cfdef3);">
+        <h2 id="contact" class="text-center text-primary fw-bold mb-5" style="scroll-margin-top: 80px;">
+            <i class="bi bi-telephone-fill me-2"></i>Contact Us
+        </h2>
+
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="bg-white p-5 rounded-4 shadow-lg" style="background: linear-gradient(145deg, #ffffff, #f0f4ff);">
+                    <form method="POST" action="{% url 'contact' %}">
+                        {% csrf_token %}
+
+                        {% if messages %}
+                            {% for message in messages %}
+                                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold">Your Name</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-primary text-white"><i class="bi bi-person-fill"></i></span>
+                                    <input type="text" name="name" class="form-control" placeholder="Enter your name" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold">Your Email</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-success text-white"><i class="bi bi-envelope-fill"></i></span>
+                                    <input type="email" name="email" class="form-control" placeholder="Enter your email" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold">Your Message</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-warning text-white"><i class="bi bi-chat-dots-fill"></i></span>
+                                    <textarea name="message" class="form-control" rows="4" placeholder="Write your message" required></textarea>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-success w-100 rounded-pill">
+                                <i class="bi bi-send-fill me-2"></i>Send Message
+                            </button>
+                        </form>
+                    </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-4">
+        <div class="container text-center">
+            <div class="mb-3">
+            <a href="#" class="text-white me-3"><i class="bi bi-facebook fs-4"></i></a>
+            <a href="#" class="text-white me-3"><i class="bi bi-whatsapp fs-4"></i></a>
+            <a href="#" class="text-white me-3"><i class="bi bi-instagram fs-4"></i></a>
+            <a href="#" class="text-white"><i class="bi bi-linkedin fs-4"></i></a>
+            </div>
+            <p class="mb-0">&copy; 2025 Online Banking System. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

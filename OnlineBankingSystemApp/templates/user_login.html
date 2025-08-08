@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Online Banking</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        body {
+            background: linear-gradient(to right, #dfe9f3, #ffffff);
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .login-box {
+            background-color: #f8f9fa;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+        .form-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #0d6efd;
+        }
+        .form-control {
+            padding-left: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container d-flex justify-content-center align-items-center min-vh-100">
+        <div class="login-box w-100" style="max-width: 420px;">
+            <div class="text-start mb-3">
+                <a href="{% url 'home' %}" class="text-decoration-none text-dark">
+                    <i class="bi bi-arrow-left-circle-fill"></i> Back to Home
+                </a>
+            </div>
+            <h2 class="text-center mb-4 text-success"><i class="bi bi-unlock-fill me-2"></i>Login</h2>
+            
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-danger">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post" novalidate>
+                {% csrf_token %}
+                <div class="mb-3 position-relative">
+                    <i class="bi bi-envelope-fill form-icon"></i>
+                    <input type="email" name="username" class="form-control" placeholder="Email" required>
+                </div>
+                <div class="mb-3 position-relative">
+                    <i class="bi bi-lock-fill form-icon"></i>
+                    <input type="password" name="password" class="form-control" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn btn-success w-100">Login</button>
+            </form>
+
+            <div class="text-center mt-3">
+                Don’t have an account?
+                <a href="{% url 'register' %}" class="text-decoration-none text-success">Register Now</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Bootstrap CSS and other headers -->
+</head>
+<body>
+
+    <div class="row justify-content-center">
+        <div class="col-md-6 bg-light p-4 shadow rounded">
+            <form method="POST" novalidate>
+                {% if success %}
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        Your message has been sent successfully!
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

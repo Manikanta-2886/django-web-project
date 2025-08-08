@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Set/Reset PIN</title>
+    
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</head>
+<body style="background-color: #eef1f7;">
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center" href="{% url 'home' %}">
+                <img src="{% static 'images/logo.png' %}" alt="Logo" width="40" class="me-2">
+                Online Banking System
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="{% url 'dashboard' %}">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="{% url 'logout' %}">Logout</a> </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h3 class="text-center">Set or Reset Your PIN</h3>
+        <form method="POST" class="mt-4 col-md-6 offset-md-3">
+            {% csrf_token %}
+            {% for message in messages %}
+                <div class="alert alert-info">{{ message }}</div>
+            {% endfor %}
+            <div class="mb-3">
+                <label class="form-label">New PIN</label>
+                <input type="password" name="pin" class="form-control" placeholder="Enter 4-digit PIN" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Confirm PIN</label>
+                <input type="password" name="confirm_pin" class="form-control" placeholder="Re-enter PIN" required>
+            </div>
+            <button type="submit" class="btn btn-success w-100">Set/Reset PIN</button>
+        </form>
+    </div>
+</body>
+</html>
